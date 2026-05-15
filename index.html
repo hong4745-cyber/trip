@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderlust — 세상의 숨겨진 모퉁이를 발견하다</title>
+  <meta name="description" content="여행 잡지 Wanderlust. 48개국의 진짜 골목, 냄새, 빛에 대한 기록." />
+
+  <!-- 구글 폰트 연결: 명조(제목) + 고딕(본문) 조합 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- 외부 스타일시트 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================
+       HEADER: 로고 / 메인내비 / Subscribe 버튼
+       ============================================ -->
+  <header class="header" role="banner">
+    <div class="header__inner inner">
+      <a href="#" class="logo">Wanderlust</a>
+
+      <nav class="nav" aria-label="주 메뉴">
+        <ul class="nav__list">
+          <li><a href="#stories" class="nav__link">Stories</a></li>
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#destinations" class="nav__link">Destinations</a></li>
+          <li><a href="#tips" class="nav__link">Tips</a></li>
+        </ul>
+      </nav>
+
+      <a href="#subscribe" class="btn btn--dark">Subscribe</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================
+         1. HERO: 좌측 텍스트 / 우측 비주얼 + 배지
+         ============================================ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner inner">
+        <!-- 왼쪽: 텍스트 영역 -->
+        <div class="hero__text">
+          <p class="eyebrow">2025 Travel Edition</p>
+          <h1 id="hero-title" class="hero__title">
+            Discover the<br />
+            <em>World's Hidden</em><br />
+            Corners
+          </h1>
+          <p class="hero__desc">
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Facilis, deleniti. Dolores quas eveniet deserunt cum impedit numquam eos velit asperiores.
+          </p>
+          <div class="hero__cta">
+            <a href="#stories" class="btn btn--accent">Explore Stories</a>
+            <a href="#" class="btn btn--text">Watch Film</a>
+          </div>
+        </div>
+
+        <!-- 오른쪽: 이미지 + 위에 얹은 배지(figcaption) -->
+        <figure class="hero__visual">
+          <img
+            src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1200&q=80"
+            alt="굽이진 산길을 따라 펼쳐진 여행지의 풍경"
+          />
+          <figcaption class="hero__badge">
+            <strong>48</strong>
+            <span>Countries explored</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================
+         2. LATEST STORIES: 가로 3분할 카드
+         ============================================ -->
+    <section id="stories" class="stories" aria-labelledby="stories-title">
+      <div class="stories__inner inner">
+        <header class="section-head">
+          <h2 id="stories-title" class="section-title">Latest Stories</h2>
+          <a href="#" class="section-link">All Articles →</a>
+        </header>
+
+        <ul class="stories__list">
+          <li>
+            <article class="story-card">
+              <a href="#" class="story-card__link">
+                <figure class="story-card__media">
+                  <img
+                    src="https://images.unsplash.com/photo-1513735492246-483525079686?w=800&q=80"
+                    alt="포르투갈 리스본의 도시 전경"
+                  />
+                </figure>
+                <div class="story-card__body">
+                  <p class="story-card__meta">
+                    <span class="tag">Europe</span>
+                    <time datetime="2025-03-12">Mar 12, 2025</time>
+                  </p>
+                  <h3 class="story-card__title">리스본의 파두, 노스탤지아를 마시다</h3>
+                  <p class="story-card__excerpt">골목마다 흐르는 파두 선율 속에서</p>
+                </div>
+              </a>
+            </article>
+          </li>
+
+          <li>
+            <article class="story-card">
+              <a href="#" class="story-card__link">
+                <figure class="story-card__media">
+                  <img
+                    src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=800&q=80"
+                    alt="여행자의 책상 위 카메라와 사진들"
+                  />
+                </figure>
+                <div class="story-card__body">
+                  <p class="story-card__meta">
+                    <span class="tag">Asia</span>
+                    <time datetime="2025-02-28">Feb 28, 2025</time>
+                  </p>
+                  <h3 class="story-card__title">교토 새벽 5시, 아무도 없는 신사</h3>
+                  <p class="story-card__excerpt">관광객이 잠든 시간, 안개 속을 걷다</p>
+                </div>
+              </a>
+            </article>
+          </li>
+
+          <li>
+            <article class="story-card">
+              <a href="#" class="story-card__link">
+                <figure class="story-card__media">
+                  <img
+                    src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800&q=80"
+                    alt="아프리카 사바나의 노을과 나무"
+                  />
+                </figure>
+                <div class="story-card__body">
+                  <p class="story-card__meta">
+                    <span class="tag">Africa</span>
+                    <time datetime="2025-01-15">Jan 15, 2025</time>
+                  </p>
+                  <h3 class="story-card__title">마라케시 수크에서 길을 잃는 방법</h3>
+                  <p class="story-card__excerpt">지도를 접고 향신료 냄새를 따라</p>
+                </div>
+              </a>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================
+         3. ABOUT: 좌측 이미지 / 우측 인용·통계 (딥그린 배경)
+         ============================================ -->
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="about__inner inner">
+        <figure class="about__visual">
+          <img
+            src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1000&q=80"
+            alt="산에서 함께 걷는 여행자들"
+          />
+        </figure>
+
+        <div class="about__text">
+          <p class="eyebrow eyebrow--light">About Wanderlust</p>
+          <blockquote class="about__quote">
+            <p id="about-title">
+              Travel is not<br />
+              a destination,<br />
+              it's a <em>way of seeing</em>
+            </p>
+          </blockquote>
+          <p class="about__desc">
+            화려한 리조트보다 현지 골목을 사랑하는<br />
+            여행자들의 진짜 기록입니다.
+          </p>
+
+          <dl class="about__stats">
+            <div class="stat">
+              <dt class="stat__label">Countries</dt>
+              <dd class="stat__value">48</dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__label">Stories</dt>
+              <dd class="stat__value">320+</dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__label">Subscribers</dt>
+              <dd class="stat__value">12K</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         4. NEXT ON THE LIST: 1장 와이드 + 3장 정사각형
+         ============================================ -->
+    <section id="destinations" class="destinations" aria-labelledby="destinations-title">
+      <div class="destinations__inner inner">
+        <header class="section-head section-head--center">
+          <p class="eyebrow">Top Picks 2025</p>
+          <h2 id="destinations-title" class="section-title">Next on the List</h2>
+          <p class="section-desc">올해 꼭 가봐야 할 곳들을 선별했습니다</p>
+        </header>
+
+        <ul class="destinations__grid">
+          <!-- 1번: 와이드 (남은 공간 채움) -->
+          <li>
+            <article class="dest-card dest-card--wide">
+              <a href="#" class="dest-card__link">
+                <img
+                  src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=80"
+                  alt="조지아 트빌리시의 도시 야경"
+                />
+                <figcaption class="dest-card__caption">
+                  <span class="dest-card__country">Georgia</span>
+                  <span class="dest-card__name">트빌리시</span>
+                </figcaption>
+              </a>
+            </article>
+          </li>
+
+          <!-- 2~4번: 정사각형 -->
+          <li>
+            <article class="dest-card">
+              <a href="#" class="dest-card__link">
+                <img
+                  src="https://images.unsplash.com/photo-1499678329028-101435549a4e?w=600&q=80"
+                  alt="슬로베니아 블레드 호수"
+                />
+                <figcaption class="dest-card__caption">
+                  <span class="dest-card__country">Slovenia</span>
+                  <span class="dest-card__name">블레드 호수</span>
+                </figcaption>
+              </a>
+            </article>
+          </li>
+
+          <li>
+            <article class="dest-card">
+              <a href="#" class="dest-card__link">
+                <img
+                  src="https://images.unsplash.com/photo-1583422409516-2895a77efded?w=600&q=80"
+                  alt="에티오피아 라리벨라의 항공 풍경"
+                />
+                <figcaption class="dest-card__caption">
+                  <span class="dest-card__country">Ethiopia</span>
+                  <span class="dest-card__name">라리벨라</span>
+                </figcaption>
+              </a>
+            </article>
+          </li>
+
+          <li>
+            <article class="dest-card">
+              <a href="#" class="dest-card__link">
+                <img
+                  src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600&q=80"
+                  alt="인도 타지마할의 모습"
+                />
+                <figcaption class="dest-card__caption">
+                  <span class="dest-card__country">India</span>
+                  <span class="dest-card__name">바라나시</span>
+                </figcaption>
+              </a>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================
+         5. FIELD NOTES: 번호가 있는 팁 리스트
+         ============================================ -->
+    <section id="tips" class="notes" aria-labelledby="notes-title">
+      <div class="notes__inner inner">
+        <div class="notes__layout">
+          <header class="notes__head">
+            <p class="eyebrow">Field Notes</p>
+            <h2 id="notes-title" class="section-title">Less-known<br />Travel Rules</h2>
+            <p class="section-desc">10년 여행이 쌓아온 작지만 중요한 원칙들</p>
+          </header>
+
+          <ol class="notes__list">
+            <li class="note-item">
+              <span class="note-item__num">01</span>
+              <div class="note-item__body">
+                <h3 class="note-item__title">둘째 날 아침에 진짜 도시가 보인다</h3>
+                <p class="note-item__desc">첫날은 적응, 둘째 날 이른 아침에 혼자 걸어보세요. 관광객이 없는 그 도시의 진짜 얼굴을 마주하게 됩니다.</p>
+              </div>
+            </li>
+            <li class="note-item">
+              <span class="note-item__num">02</span>
+              <div class="note-item__body">
+                <h3 class="note-item__title">현지 마트는 최고의 박물관이다</h3>
+                <p class="note-item__desc">관광지보다 마트 한 곳을 구석구석 둘러보세요. 그 나라의 식문화, 생활방식, 경제 수준을 한눈에 볼 수 있습니다.</p>
+              </div>
+            </li>
+            <li class="note-item">
+              <span class="note-item__num">03</span>
+              <div class="note-item__body">
+                <h3 class="note-item__title">여행 계획의 30%는 비워두기</h3>
+                <p class="note-item__desc">최고의 여행 순간은 계획에 없던 것들이었습니다. 빈 시간이 있어야 우연이 들어올 수 있습니다.</p>
+              </div>
+            </li>
+            <li class="note-item">
+              <span class="note-item__num">04</span>
+              <div class="note-item__body">
+                <h3 class="note-item__title">사진보다 냄새를 기억하라</h3>
+                <p class="note-item__desc">카메라를 잠시 내려놓고 그 장소의 냄새, 온도, 소리에 집중해보세요. 가장 오래 남는 여행의 기억이 됩니다.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       FOOTER: 상단(뉴스레터) / 하단(로고·메뉴·카피)
+       ============================================ -->
+  <footer id="subscribe" class="footer" role="contentinfo">
+    <div class="footer__inner inner">
+
+      <!-- 푸터 상단 -->
+      <div class="footer__top">
+        <div class="footer__newsletter">
+          <p class="eyebrow eyebrow--light">Stay Connected</p>
+          <h2 class="footer__title">여행 이야기를<br />먼저 받아보세요</h2>
+          <p class="footer__desc">매달 2회, 광고 없는 순수한 여행 레터</p>
+        </div>
+
+        <form class="footer__form" id="subscribeForm">
+          <label for="email" class="sr-only">이메일 주소</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="footer__input"
+            placeholder="your@email.com"
+            required
+          />
+          <button type="submit" class="btn btn--accent">Subscribe</button>
+        </form>
+      </div>
+
+      <!-- 푸터 하단 -->
+      <div class="footer__bottom">
+        <a href="#" class="logo logo--light">Wanderlust</a>
+
+        <nav class="footer__nav" aria-label="푸터 메뉴">
+          <ul>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#stories">Stories</a></li>
+            <li><a href="#tips">Tips</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </nav>
+
+        <small class="footer__copy">© 2025 Wanderlust. All rights reserved.</small>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- 자바스크립트: 폼 처리 등 -->
+  <script src="script.js"></script>
+</body>
+</html>

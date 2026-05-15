@@ -1,0 +1,807 @@
+@charset "UTF-8";
+
+/* =========================================================
+   Wanderlust 메인 페이지 스타일시트
+   ---------------------------------------------------------
+   구조 순서:
+   1) CSS 변수 (색상/폰트/사이즈 한곳에서 관리)
+   2) 리셋 & 기본 스타일
+   3) 공통 유틸리티 클래스 (.inner, .btn, .eyebrow 등)
+   4) 섹션별 스타일 (헤더 → 히어로 → 스토리 → 어바웃 → 목적지 → 노트 → 푸터)
+   5) 반응형 미디어쿼리
+   ---------------------------------------------------------
+   네이밍: BEM 방식 (block__element--modifier)
+   ========================================================= */
+
+
+/* =========================================================
+   1) CSS 변수 정의
+   ---------------------------------------------------------
+   색상·폰트·간격을 변수로 빼두면 나중에 한 줄만 수정해도
+   사이트 전체 톤이 바뀝니다. 유지보수의 핵심!
+   ========================================================= */
+:root {
+  /* ---- 색상 (Color Tokens) ---- */
+  --color-bg:        #F5F1E8;   /* 전체 배경 (크림색, 차분함) */
+  --color-surface:   #FFFFFF;   /* 카드/박스 배경 */
+  --color-primary:   #2C4A3A;   /* 주조색: 딥그린 (About 배경) */
+  --color-accent:    #B85C3A;   /* 강조색: 테라코타 (버튼/포인트) */
+  --color-text:      #1F1F1F;   /* 본문 텍스트 */
+  --color-text-sub:  #6B6B6B;   /* 보조 텍스트 (날짜·캡션 등) */
+  --color-line:      #E0DACE;   /* 구분선 */
+  --color-footer:    #1A1A1A;   /* 푸터 (먹 90%) */
+  --color-overlay:   rgba(40, 40, 40, 0.55); /* 이미지 위 텍스트 가독성용 */
+
+  /* ---- 폰트 ---- */
+  --font-serif: 'Cormorant Garamond', 'Noto Serif KR', serif;       /* 제목용 (명조) */
+  --font-sans:  'Noto Sans KR', -apple-system, sans-serif;          /* 본문용 (고딕) */
+
+  /* ---- 레이아웃 사이즈 ---- */
+  --inner-width: 1200px;        /* 내부 콘텐츠 최대 너비 */
+  --gutter: 24px;               /* 좌우 여백 (모바일) */
+
+  /* ---- 모션 ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);  /* 부드러운 가속 곡선 */
+  --duration: 0.3s;
+}
+
+
+/* =========================================================
+   2) 리셋 & 기본 스타일
+   ---------------------------------------------------------
+   브라우저마다 기본값이 달라서, 출발선을 똑같이 맞추는 작업.
+   ========================================================= */
+
+/* 박스 사이즈 통일: padding/border가 width에 포함되도록 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 기본 마진/패딩 제거 */
+html, body, h1, h2, h3, h4, p, ul, ol, li, figure, blockquote, dl, dd {
+  margin: 0;
+  padding: 0;
+}
+
+/* 리스트 점 제거 */
+ul, ol { list-style: none; }
+
+/* 이미지가 컨테이너를 넘지 않게 + 인라인 빈공간 제거 */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* 링크 기본 색/밑줄 제거 (필요한 곳에서만 따로 지정) */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 버튼 기본 스타일 제거 */
+button {
+  font: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* 입력 폼 폰트 통일 */
+input { font: inherit; }
+
+/* body 전역 설정 */
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased; /* macOS 폰트 깔끔하게 */
+}
+
+
+/* =========================================================
+   3) 공통 유틸리티 클래스
+   ---------------------------------------------------------
+   여러 섹션에서 반복 사용되는 패턴을 클래스로 빼서
+   CSS 중복을 줄입니다.
+   ========================================================= */
+
+/* ---- .inner : 콘텐츠 영역 1200px 제한 (요구사항) ---- */
+.inner {
+  width: 100%;
+  max-width: var(--inner-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ---- .sr-only : 화면엔 안 보이지만 스크린리더가 읽는 텍스트 ----
+   접근성을 위해 form의 label 같은 곳에 사용 */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- .eyebrow : 섹션 위에 붙는 작은 라벨 ("2025 TRAVEL EDITION" 같은) ---- */
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.2em;        /* 자간 넓혀서 고급스러움 */
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+.eyebrow--light {                /* 어두운 배경 위에서 쓸 때 */
+  color: var(--color-accent);
+  opacity: 0.9;
+}
+
+/* ---- .logo : 로고 텍스트 ---- */
+.logo {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: opacity var(--duration) var(--ease);
+}
+.logo:hover { opacity: 0.7; }
+.logo--light { color: var(--color-surface); }
+
+/* ---- .btn : 버튼 공통 (중복 제거) ----
+   .btn 만 적용하면 기본 형태, 여기에 변형 클래스 추가로 색만 바꿈 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background var(--duration) var(--ease),
+              color var(--duration) var(--ease),
+              transform var(--duration) var(--ease);
+}
+/* 강조색(테라코타) 버튼 */
+.btn--accent {
+  background: var(--color-accent);
+  color: #fff;
+}
+.btn--accent:hover {
+  background: #9c4a2e;            /* 살짝 어둡게 */
+  transform: translateY(-2px);    /* 살짝 위로 떠오르는 효과 */
+}
+/* 어두운 버튼 (헤더의 Subscribe) */
+.btn--dark {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 10px 22px;
+}
+.btn--dark:hover {
+  background: #1e3527;
+  transform: translateY(-2px);
+}
+/* 텍스트만 있는 버튼 (Watch Film 같은) */
+.btn--text {
+  padding: 12px 0;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.btn--text:hover { color: var(--color-accent); }
+
+
+/* ---- 섹션 공통 헤딩 영역 ---- */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--color-line);
+  margin-bottom: 48px;
+}
+.section-head--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-bottom: none;
+  gap: 12px;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4vw, 44px);   /* 화면 크기에 따라 유동적으로 */
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+.section-link {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-sub);
+  transition: color var(--duration) var(--ease);
+}
+.section-link:hover { color: var(--color-accent); }
+.section-desc {
+  color: var(--color-text-sub);
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   4-1) HEADER
+   ========================================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration) var(--ease);
+}
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72px;
+}
+.nav__list {
+  display: flex;
+  gap: 40px;
+}
+.nav__link {
+  position: relative;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  padding: 8px 0;
+  transition: color var(--duration) var(--ease);
+}
+/* 호버 시 아래에 줄이 그어지는 효과 */
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration) var(--ease);
+}
+.nav__link:hover {
+  color: var(--color-accent);
+}
+.nav__link:hover::after { transform: scaleX(1); }
+
+/* 현재 스크롤 위치에 해당하는 메뉴 활성화 상태
+   - JS에서 is-active 클래스를 토글합니다
+   - hover와 동일한 시각 효과(색상 + 밑줄)를 재사용 */
+.nav__link.is-active {
+  color: var(--color-accent);
+}
+.nav__link.is-active::after { transform: scaleX(1); }
+
+
+/* =========================================================
+   4-2) HERO 섹션
+   ---------------------------------------------------------
+   좌측 텍스트 / 우측 이미지 + 사이에 배지(figcaption)
+   ========================================================= */
+.hero { padding: 60px 0 100px; }
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;   /* 좌:우 = 1 : 1.2 (오른쪽 이미지를 약간 더 크게) */
+  gap: 60px;
+  align-items: center;
+}
+
+/* --- 왼쪽 텍스트 --- */
+.hero__text { padding-top: 40px; }
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 6vw, 72px);  /* 매우 큰 헤드라인 */
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 24px 0 28px;
+}
+.hero__title em {                      /* "World's Hidden" 부분 강조 */
+  font-style: italic;
+  color: var(--color-accent);
+  font-weight: 400;
+}
+.hero__desc {
+  color: var(--color-text-sub);
+  font-size: 15px;
+  margin-bottom: 40px;
+  max-width: 380px;
+}
+.hero__cta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* --- 오른쪽 이미지 --- */
+.hero__visual {
+  position: relative;
+  aspect-ratio: 4 / 5;                  /* 세로형 비율 */
+  overflow: hidden;
+}
+.hero__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.hero__visual:hover img { transform: scale(1.04); } /* 마우스 올리면 살짝 확대 */
+
+/* --- 이미지 좌측 하단에 얹는 배지 --- */
+.hero__badge {
+  position: absolute;
+  left: -30px;                          /* 이미지 밖으로 살짝 빠져나오게 */
+  bottom: 40px;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 130px;
+  /* 박스 전체를 60% 크기로 축소 (= 40% 줄임).
+     안쪽 글자/패딩 비율을 그대로 유지한 채 한 번에 작아집니다.
+     transform-origin: 축소 기준점을 좌측 하단으로 고정해
+     배지가 원래 위치(왼쪽 아래 모서리)에서 그대로 작아지도록 함. */
+  transform: scale(0.6);
+  transform-origin: left bottom;
+}
+.hero__badge strong {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1;
+}
+.hero__badge span {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+
+/* =========================================================
+   4-3) LATEST STORIES
+   ---------------------------------------------------------
+   가로 3분할 카드. 카드 hover 시 이미지 확대 + 제목 색 변경
+   ========================================================= */
+.stories { padding: 80px 0; }
+
+.stories__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3분할 */
+  gap: 40px;
+}
+
+.story-card__link { display: block; }
+
+.story-card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.story-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.story-card:hover .story-card__media img {
+  transform: scale(1.05);                  /* 카드 호버 시 이미지 확대 */
+}
+
+.story-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--color-text-sub);
+  margin-bottom: 12px;
+}
+/* 태그 (Europe/Asia/Africa) */
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.story-card__title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.35;
+  margin-bottom: 8px;
+  transition: color var(--duration) var(--ease);
+}
+.story-card:hover .story-card__title { color: var(--color-accent); }
+
+.story-card__excerpt {
+  color: var(--color-text-sub);
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   4-4) ABOUT 섹션 (딥그린 배경 = 주조색)
+   ========================================================= */
+.about {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 100px 0;
+}
+.about__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about__visual {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.about__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.about__visual:hover img { transform: scale(1.04); }
+
+.about__quote {
+  margin: 20px 0 24px;
+}
+.about__quote p {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1.3;
+}
+.about__quote em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.about__desc {
+  font-size: 15px;
+  opacity: 0.85;
+  margin-bottom: 40px;
+  max-width: 360px;
+}
+
+/* 통계 (48 / 320+ / 12K) */
+.about__stats {
+  display: flex;
+  gap: 56px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.stat__value {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat__label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+
+/* =========================================================
+   4-5) NEXT ON THE LIST (목적지 4장)
+   ---------------------------------------------------------
+   첫번째: 와이드 / 2~4번째: 정사각형
+   ========================================================= */
+.destinations { padding: 100px 0; }
+
+.destinations__grid {
+  display: grid;
+  /* 첫 컬럼은 남은 공간 모두(1fr), 나머지 3개는 220px 정사각 */
+  grid-template-columns: 1fr 220px 220px 220px;
+  grid-auto-rows: 220px;
+  gap: 20px;
+}
+
+.dest-card {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+.dest-card__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dest-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.dest-card:hover img { transform: scale(1.08); }
+
+/* 사진 하단 그레이 오버레이 (전체 높이의 약 10~15%)
+   - 글씨 가독성 확보용 */
+.dest-card__caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 14px 20px;
+  background: var(--color-overlay);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dest-card__country {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.dest-card__name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   4-6) FIELD NOTES (여행 팁 리스트)
+   ========================================================= */
+.notes { padding: 100px 0; }
+
+.notes__layout {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;       /* 좌측 헤딩 / 우측 리스트 */
+  gap: 80px;
+  align-items: start;
+}
+
+.notes__head { position: sticky; top: 100px; } /* 스크롤해도 잠깐 따라옴 */
+.notes__head .section-title { margin-top: 16px; }
+.notes__head .section-desc { margin-top: 16px; }
+
+.note-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  padding: 32px 0;
+  border-top: 1px solid var(--color-line);
+  transition: background var(--duration) var(--ease);
+}
+.note-item:last-child { border-bottom: 1px solid var(--color-line); }
+.note-item:hover {
+  background: rgba(184, 92, 58, 0.04);   /* 강조색 아주 옅게 깔리는 효과 */
+}
+
+.note-item__num {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  color: var(--color-text-sub);
+  line-height: 1;
+  transition: color var(--duration) var(--ease);
+}
+.note-item:hover .note-item__num { color: var(--color-accent); }
+
+.note-item__title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.note-item__desc {
+  color: var(--color-text-sub);
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   4-7) FOOTER (먹 90%)
+   ========================================================= */
+.footer {
+  background: var(--color-footer);
+  color: #fff;
+  padding: 80px 0 32px;
+}
+
+/* --- 푸터 상단: 좌측 카피, 우측 폼 --- */
+.footer__top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  align-items: center;
+}
+.footer__title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 16px 0 12px;
+}
+.footer__desc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* 폼: 인풋 + 버튼 */
+.footer__form {
+  display: flex;
+  gap: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: border-color var(--duration) var(--ease);
+}
+.footer__form:focus-within {           /* 인풋 클릭하면 테두리 색 변경 */
+  border-color: var(--color-accent);
+}
+.footer__input {
+  flex: 1;
+  padding: 16px 20px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  outline: none;
+}
+.footer__input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+.footer__form .btn { border-radius: 0; }
+
+/* --- 푸터 하단: 로고 / 메뉴 / 카피 --- */
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+  gap: 20px;
+}
+.footer__nav ul {
+  display: flex;
+  gap: 32px;
+}
+.footer__nav a {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color var(--duration) var(--ease);
+}
+.footer__nav a:hover { color: var(--color-accent); }
+
+.footer__copy {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+
+/* =========================================================
+   5) 반응형 미디어 쿼리
+   ---------------------------------------------------------
+   브레이크포인트:
+   - 1024px 이하: 태블릿
+   -  768px 이하: 모바일
+   ========================================================= */
+
+/* ----------- 태블릿 (≤ 1024px) ----------- */
+@media (max-width: 1024px) {
+
+  /* 히어로: 좌우 → 위아래 */
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero__badge { left: 20px; bottom: 20px; }
+
+  /* About: 좌우 → 위아래 */
+  .about__inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* 스토리: 3개 → 2개 */
+  .stories__list { grid-template-columns: repeat(2, 1fr); }
+
+  /* Destinations: 와이드+3정사각형 → 2x2 정사각형 */
+  .destinations__grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+  }
+  .destinations__grid > li { aspect-ratio: 1 / 1; }
+
+  /* Field Notes: 좌우 → 위아래 */
+  .notes__layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .notes__head { position: static; }
+}
+
+
+/* ----------- 모바일 (≤ 768px) ----------- */
+@media (max-width: 768px) {
+
+  /* 헤더: 가운데 메뉴 숨김 (간단 처리) */
+  .header__inner { height: 60px; }
+  .nav { display: none; }
+
+  /* 섹션 패딩 축소 */
+  .hero { padding: 40px 0 60px; }
+  .stories, .destinations, .notes { padding: 60px 0; }
+  .about { padding: 60px 0; }
+
+  /* 섹션 헤드: 가로 → 세로 */
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  /* 스토리: 2개 → 1개 */
+  .stories__list {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* Destinations: 2x2 → 1열 */
+  .destinations__grid { grid-template-columns: 1fr; }
+
+  /* About 통계: 가로 → 세로 (또는 좁게) */
+  .about__stats { gap: 32px; flex-wrap: wrap; }
+
+  /* Note 아이템: 번호 작게 */
+  .note-item {
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    padding: 24px 0;
+  }
+  .note-item__num { font-size: 24px; }
+
+  /* 푸터: 상단 좌우 → 위아래 */
+  .footer { padding: 60px 0 24px; }
+  .footer__top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 40px;
+  }
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .footer__nav ul {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
